@@ -47,7 +47,7 @@ PROCESS = "Typical process: Discover (listen and write down the problem), Design
 
 CONTACT = (
     "Official contact details listed on the website: email admin@lax360.in; phone +91 95666 79928 (Salem and Bangalore), +91 86676 30258 (Salem, second number) and +91 95666 05272 (Mumbai); WhatsApp is available from the website's WhatsApp button; "
-    "an enquiry form at /contact. Instagram: lax360pvtltd; LinkedIn: lax360-pvt-ltd; X: lax360tech."
+    "an enquiry form at /contact. Instagram: lax360pvtltd; LinkedIn: lax360-pvt-ltd."
 )
 
 DEMO_PROCESS = (

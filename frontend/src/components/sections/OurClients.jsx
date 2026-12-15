@@ -1,3 +1,4 @@
+import { responsiveImage } from '../../utils/responsiveImage.js'
 import Reveal from '../ui/Reveal.jsx'
 import SectionHeading from '../ui/SectionHeading.jsx'
 import { useContent } from '../../hooks/useSite.js'
@@ -7,7 +8,7 @@ export function Tile({ c }) {
     <>
       <span className="flex h-24 w-56 items-center justify-center rounded-2xl border border-edge bg-white p-3 shadow-[0_8px_24px_-14px_rgba(0,0,0,0.6)]">
         {c.logo
-          ? <img src={c.logo} alt={c.alt || `${c.name} logo`} loading="lazy" decoding="async" draggable="false" className="max-h-full max-w-full object-contain" />
+          ? <img {...responsiveImage(c.logo, '224px')} alt={c.alt || `${c.name} logo`} loading="lazy" decoding="async" draggable="false" className="max-h-full max-w-full object-contain" />
           : <span className="px-1 text-center font-display text-base font-semibold leading-tight text-[#1a1033]">{c.name}</span>}
       </span>
       <span className="mt-2 block max-w-56 truncate text-center text-sm font-medium text-soft">{c.name}</span>

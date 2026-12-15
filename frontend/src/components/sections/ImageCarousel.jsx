@@ -1,3 +1,4 @@
+import { responsiveImage } from '../../utils/responsiveImage.js'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { Pause, Play } from 'lucide-react'
@@ -166,7 +167,7 @@ export default function ImageCarousel() {
               <figure className="relative m-0 rounded-[1.1rem] border-2 border-edge-strong bg-glass p-2.5 shadow-[0_18px_40px_-26px_rgba(0,0,0,0.7)]">
                 {/* Never cropped: every picture keeps its own proportions at the shared height (width follows from it); only a very wide panorama is capped in width and then letterboxed (contain) */}
                 <div className="gal-pic relative flex items-center justify-center overflow-hidden rounded-xl bg-glass-strong" style={{ height: 'var(--gal-h)' }}>
-                  <img src={p.src} alt={c > 0 ? '' : p.alt} loading="eager" decoding="async" draggable="false" onLoad={measure}
+                  <img {...responsiveImage(p.src, '(max-width: 640px) 70vw, 400px')} alt={c > 0 ? '' : p.alt} loading="eager" decoding="async" draggable="false" onLoad={(e) => { if (e.currentTarget.srcset) e.currentTarget.sizes = `${e.currentTarget.width}px`; measure() /* wide pictures then fetch a wider file */ }}
                     className="block h-full w-auto object-contain" style={{ aspectRatio: 'auto 1.953', maxWidth: 'min(calc(var(--gal-h) * 3), 86vw)' }} />
                   {p.sample && <span className="absolute left-3 top-3 rounded-full bg-black/60 px-2.5 py-1 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-white backdrop-blur">Sample image</span>}
                   {p.caption && <figcaption className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-black/80 to-transparent px-4 pb-3 pt-8 text-sm font-semibold text-white transition-transform duration-300 group-hover:translate-y-0">{p.caption}</figcaption>}

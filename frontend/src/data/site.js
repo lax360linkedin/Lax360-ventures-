@@ -25,7 +25,6 @@ export const site = {
   social: [
     { label: 'Instagram', href: 'https://www.instagram.com/lax360pvtltd' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/company/lax360-pvt-ltd' },
-    { label: 'X', href: 'https://x.com/lax360tech' },
   ],
   businessHours: '9:30 AM – 7:00 PM', // shown on the Contact page; the admin panel (Settings > Business hours) overrides it
   responseTime: null, // [Confirm] e.g. "within 1 business day" — not shown until approved

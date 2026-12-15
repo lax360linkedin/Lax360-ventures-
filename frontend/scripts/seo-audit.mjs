@@ -62,9 +62,8 @@ function audit(route, { indexable, lang = 'en' }) {
   if (indexable && /example\.com/.test(sample)) issues.push('canonical points at the placeholder domain (set SITE_URL for the build)')
   if (indexable && sample && !/^https:\/\/lax360\.in(\/|$)/.test(sample)) issues.push(`canonical is not on https://lax360.in (${sample.slice(0, 60)})`)
   if (/lax360-ventures\.vercel\.app/.test(html.replace(/<link[^>]*rel="(?:preconnect|dns-prefetch)"[^>]*>/gi, ''))) issues.push('the old Vercel address appears in the page HTML')
-  // on-page checklist (lax360-onpage-seo-tags): language tag, sharing-image size, Twitter handle, no generic anchor text, safe external links
+  // on-page checklist (lax360-onpage-seo-tags): language tag, sharing-image size, no generic anchor text, safe external links
   if (lang === 'en' && !/<html[^>]*lang="en-IN"/i.test(html)) issues.push('<html lang> must be "en-IN"')
-  if (indexable && !meta(html, 'name', 'twitter:site')) issues.push('missing twitter:site')
   if (indexable && /\/assets\/og-image\.png/.test(meta(html, 'property', 'og:image') || '') && !(meta(html, 'property', 'og:image:width') === '1200' && meta(html, 'property', 'og:image:height') === '630')) issues.push('default og:image without its 1200x630 size')
   if (indexable && lang === 'en') {
     const generic = [...body.matchAll(/<a\b[^>]*>\s*(click here|learn more|read more|here|more)\s*<\/a>/gi)].length

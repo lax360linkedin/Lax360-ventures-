@@ -1,3 +1,4 @@
+import { responsiveImage } from '../../utils/responsiveImage.js'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Pause, Play } from 'lucide-react'
 import SectionHeading from '../ui/SectionHeading.jsx'
@@ -16,7 +17,7 @@ export function ServiceCard({ card, hidden = false, onImage }) {
   )
   return (
     <article className="sc-card group">
-      <img src={card.image} alt={hidden ? '' : card.alt} width="1000" height="800" loading="lazy" decoding="async" draggable="false" onLoad={onImage} className="sc-img" />
+      <img {...responsiveImage(card.image, '(min-width: 640px) 288px, 70vw')} alt={hidden ? '' : card.alt} width="1000" height="800" loading="lazy" decoding="async" draggable="false" onLoad={onImage} className="sc-img" />
       <span aria-hidden="true" className="sc-shade" />
       <span aria-hidden="true" className="sc-shine" />
       {card.tag && <span className="sc-tag">{card.tag}</span>}
@@ -45,7 +46,7 @@ export default function ServiceCarousel() {
     <section id="service-carousel" aria-labelledby="service-carousel-title" className="relative overflow-hidden border-b border-edge py-12 md:py-16">
       {(config.title || config.accent || config.eyebrow) && (
         <div className="wrap">
-          <SectionHeading id="service-carousel-title" eyebrow={config.eyebrow || undefined} title={config.title} gradient={config.accent || undefined} lead={config.lead || undefined} center />
+          <SectionHeading id="service-carousel-title" eyebrow={config.eyebrow || undefined} title={config.title} gradient={config.accent || undefined} lead={config.lead || undefined} center reveal={false} />
         </div>
       )}
       <div ref={box} role="region" aria-roledescription="carousel" aria-label={`${label}: use the left and right arrow keys, or swipe or drag`} tabIndex={0} {...boxProps}

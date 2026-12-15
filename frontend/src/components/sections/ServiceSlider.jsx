@@ -1,3 +1,4 @@
+import { responsiveImage } from '../../utils/responsiveImage.js'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 
@@ -66,7 +67,7 @@ export default function ServiceSlider() {
             aria-hidden={k !== i}
             className={`absolute inset-0 m-0 flex flex-col transition-[opacity,transform] duration-[900ms] ease-signal motion-reduce:transition-none ${k === i ? 'translate-x-0 scale-100 opacity-100' : `pointer-events-none opacity-0 ${k < i ? '-translate-x-6' : 'translate-x-6'} scale-[1.03]`}`}
           >
-            <img src={s.photo} alt="" width="1000" height="800" loading={k === 0 ? 'eager' : 'lazy'} decoding="async" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
+            <img {...responsiveImage(s.photo, '(min-width: 1024px) 420px, 90vw')} alt="" width="1000" height="800" loading={k === 0 ? 'eager' : 'lazy'} decoding="async" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-(--img-shade) via-(--img-shade)/55 to-(--img-shade)/10" />
             <figcaption className="relative mt-auto px-6 pb-16 text-center sm:px-8 sm:pb-[4.5rem]">
               <p className="font-display text-lg font-semibold text-white sm:text-xl">{s.title}</p>

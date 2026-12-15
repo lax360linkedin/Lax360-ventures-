@@ -1,3 +1,4 @@
+import { responsiveImage } from '../../utils/responsiveImage.js'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import Button from '../ui/Button.jsx'
@@ -40,7 +41,7 @@ export default function OurServices({ eyebrow = 'What we do', title = 'Our', gra
             <Reveal as="li" key={d.slug} delay={i * 0.07}>
               <Link to={d.to} className="glass-flat lift group flex h-full flex-col overflow-hidden">
                 <span className="relative block">
-                  <img src={PHOTO[d.slug]} alt="" width="1000" height="800" loading="lazy" decoding="async" className="aspect-[16/8] w-full object-cover sm:aspect-[16/10] transition-transform duration-500 group-hover:scale-[1.04]" />
+                  <img {...responsiveImage(PHOTO[d.slug], '(min-width: 1024px) 360px, 92vw')} alt="" width="1000" height="800" loading="lazy" decoding="async" className="aspect-[16/8] w-full object-cover sm:aspect-[16/10] transition-transform duration-500 group-hover:scale-[1.04]" />
                   <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-(--img-shade)/70 to-transparent" />
                   <span className="absolute bottom-3 left-4 flex size-11 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-accent text-white shadow-lg transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
                     <Icon className="size-5" aria-hidden="true" />

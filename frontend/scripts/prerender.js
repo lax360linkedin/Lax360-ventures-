@@ -69,7 +69,6 @@ function headTags(head, route, lang = 'en') {
     `<meta property="og:image" content="${esc(image)}" />`,
     ...(raw === '/assets/og-image.png' ? ['<meta property="og:image:width" content="1200" />', '<meta property="og:image:height" content="630" />'] : []), // the default sharing image is 1200 x 630; a custom image's size is not known
     '<meta name="twitter:card" content="summary_large_image" />',
-    '<meta name="twitter:site" content="@lax360tech" />',
     `<meta name="twitter:title" content="${esc(head.ogTitle || head.title)}" />`,
     `<meta name="twitter:description" content="${esc(head.ogDescription || head.description)}" />`,
     `<meta name="twitter:image" content="${esc(image)}" />`,

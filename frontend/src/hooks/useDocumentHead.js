@@ -9,8 +9,6 @@ import { tr } from '../i18n/translator.js'
 const SITE_URL = (import.meta.env.VITE_SITE_URL || (import.meta.env.PROD ? 'https://lax360.in' : '')).replace(/\/$/, '')
 export const DEFAULT_TITLE = 'LAX360 Pvt Ltd | Software, AI & Digital Marketing in Salem' // home page title: brand + main services + the head-office city (under 60 characters)
 export const DEFAULT_OG_IMAGE = '/assets/og-image.png' // 1200 x 630: the size is declared in og:image:width / og:image:height only for this image
-export const TWITTER_HANDLE = '@lax360tech'
-
 function upsert(selector, tag, attrs) {
   let el = document.head.querySelector(selector)
   if (!el) {
@@ -68,7 +66,6 @@ export function useDocumentHead({ title, description, path = '/', jsonLd = null,
     upsert('meta[property="og:description"]', 'meta', { property: 'og:description', content: ogDesc })
     upsert('meta[property="og:url"]', 'meta', { property: 'og:url', content: url })
     upsert('meta[name="twitter:card"]', 'meta', { name: 'twitter:card', content: 'summary_large_image' })
-    upsert('meta[name="twitter:site"]', 'meta', { name: 'twitter:site', content: TWITTER_HANDLE })
     upsert('meta[name="twitter:title"]', 'meta', { name: 'twitter:title', content: ogTitle })
     upsert('meta[name="twitter:description"]', 'meta', { name: 'twitter:description', content: ogDesc })
     if (abs) {
