@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import { useContent } from '../../hooks/useSite.js'
+import { responsiveImage } from '../../utils/responsiveImage.js'
 
 const ORIG = 'imgOrig'
 const SWAPPED = 'imgSwapped'
@@ -13,6 +14,31 @@ const pathOf = (src) => {
   } catch { return null }
 }
 
+const watched = new WeakSet() // pictures that already have the fallback below
+const failed = new Set() // replacements whose smaller copies could not be loaded: shown as the uploaded file itself from then on
+
+/** Show `src` in this <img>, with smaller copies to choose from where they exist (see responsiveImage). */
+function show(img, src) {
+  const sizes = img.getAttribute('sizes') || (img.width ? `${Math.ceil(img.width)}px` : '')
+  const set = sizes && !failed.has(src) ? responsiveImage(src, sizes).srcSet : null
+  if (set) {
+    if (!watched.has(img)) {
+      watched.add(img)
+      // capture: runs before the page's own onError, which would put the built-in picture back over the replacement
+      img.addEventListener('error', () => {
+        const now = img.getAttribute('src')
+        if (!img.dataset[SWAPPED] || now !== img.dataset[SWAPPED] || !img.getAttribute('srcset')) return
+        failed.add(now)
+        img.removeAttribute('srcset')
+        img.setAttribute('src', now)
+      }, true)
+    }
+    img.setAttribute('sizes', sizes)
+    img.setAttribute('srcset', set)
+  } else img.removeAttribute('srcset')
+  img.setAttribute('src', src)
+}
+
 /** Point one <img> at its replacement (or back at the built-in picture). Only the file changes: the element, its size, crop, position and animation stay exactly as they are. */
 function swap(img, map) {
   const current = img.getAttribute('src')
@@ -22,9 +48,9 @@ function swap(img, map) {
   if (url) {
     img.dataset[ORIG] = orig
     img.dataset[SWAPPED] = url
-    if (current !== url) { img.removeAttribute('srcset'); img.setAttribute('src', url) }
+    if (current !== url) show(img, url)
   } else if (img.dataset[SWAPPED]) {
-    if (current === img.dataset[SWAPPED]) img.setAttribute('src', img.dataset[ORIG]) // the replacement was removed: the built-in picture is back
+    if (current === img.dataset[SWAPPED]) show(img, img.dataset[ORIG]) // the replacement was removed: the built-in picture is back
     delete img.dataset[ORIG]
     delete img.dataset[SWAPPED]
   }
