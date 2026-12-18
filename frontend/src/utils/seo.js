@@ -42,7 +42,6 @@ export function fitDescription(text, max = 160) {
 /** BreadcrumbList for a path: Home > section > ... > this page. Returns null for the home page and for pages that are not indexable. */
 export function breadcrumbList(path, leafName, origin = SITE_TOKEN, t = (x) => x, prefix = '') {
   const parts = path.split('/').filter(Boolean)
-  if (!parts.length) return null
   const items = [{ name: t('Home'), url: `${origin}${prefix}/` }]
   parts.forEach((seg, i) => {
     const url = `${origin}${prefix}/${parts.slice(0, i + 1).join('/')}`
